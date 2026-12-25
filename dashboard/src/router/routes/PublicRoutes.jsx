@@ -1,5 +1,4 @@
-import Login from "../../views/auth/Login";
-import Register from "../../views/auth/Register";
+import { Login, Register, AdminLogin } from "../lazyPages";
 
 const publicRoutes = [
   {
@@ -9,6 +8,10 @@ const publicRoutes = [
   {
     path: "/register",
     element: <Register />,
+  },
+  {
+    path: "/admin/login",
+    element: <AdminLogin />,
   },
 ];
 

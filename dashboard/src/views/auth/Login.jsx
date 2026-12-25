@@ -41,7 +41,7 @@ const Login = () => {
       fields={fields}
       submitText="Login"
       switchText="Don't have an account"
-      switchLabel="Login"
+      switchLabel="Register"
       switchLink="/register"
       showForgotPassword={true}
       showRememberMe={true}
