@@ -2,8 +2,8 @@ import CustomInput from "./CustomInput";
 import CustomIconButton from "./CustomIconButton";
 import logo from "../../../assets/logo.png";
 import background from "../../../assets/background.png";
-import loginAdminBackground from "../../../assets/loginAdminBackground.png"
-import logoLoginAdmin from "../../../assets/adminLoginLogo.png"
+import loginAdminBackground from "../../../assets/loginAdminBackground.png";
+import logoLoginAdmin from "../../../assets/adminLoginLogo.png";
 import { Checkbox } from "@mui/material";
 import { Link } from "react-router-dom";
 import { FcGoogle } from "react-icons/fc";
@@ -24,15 +24,26 @@ const AuthForm = ({
   onChange,
   values,
   onSubmit,
+  disabled,
+  loader,
 }) => {
   return (
     <div
       className={`min-h-screen w-full bg-cover bg-center bg-no-repeat flex items-center ${isAdminLogin ? "justify-end-safe pe-80" : "justify-center"}`}
-      style={{ backgroundImage: `url(${isAdminLogin ? loginAdminBackground : background})` }}
+      style={{
+        backgroundImage: `url(${isAdminLogin ? loginAdminBackground : background})`,
+      }}
     >
-      <div className={`${isAdminLogin ? "w-100 bg-white shadow-[0_10px_40px_rgba(0,200,83,0.12)] rounded-3xl" : "w-90 p-2"}`}>
+      <div
+        className={`${isAdminLogin ? "w-100 bg-white shadow-[0_10px_40px_rgba(0,200,83,0.12)] rounded-3xl" : "w-90 p-2"}`}
+      >
         <div className={`bg-white p-4 rounded-3xl shadow-2xl`}>
-          <img width={300} className="block mx-auto" src={isAdminLogin ? logoLoginAdmin : logo} alt="Ecommerce logo" />
+          <img
+            width={300}
+            className="block mx-auto"
+            src={isAdminLogin ? logoLoginAdmin : logo}
+            alt="Ecommerce logo"
+          />
 
           <h2 className="text-xl font-bold text-[#171717] whitespace-nowrap text-center">
             {title}
@@ -82,8 +93,11 @@ const AuthForm = ({
                   )}
                 </div>
               )}
-              <button className="w-full h-12 text-[#ffffff] rounded-xl text-xl font-bold bg-[#00C853] hover:bg-[#00A844] transition duration-300 ease">
-                {submitText}
+              <button
+                disabled={disabled}
+                className="w-full h-12 text-[#ffffff] rounded-xl text-xl font-bold bg-[#00C853] hover:bg-[#00A844] transition duration-300 ease"
+              >
+                {disabled ? loader : submitText}
               </button>
               <div className="flex items-center mb-3 gap-3 justify-center">
                 <p className="text-[#171717]">

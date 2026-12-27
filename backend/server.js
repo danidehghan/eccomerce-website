@@ -1,0 +1,39 @@
+const express = require("express");
+const app = express();
+const cors = require("cors");
+const bodyParser = require("body-parser");
+const cookieParser = require("cookie-parser");
+const { dbConnection, disconnectFromMongoDB } = require("./utils/db");
+require("dotenv").config();
+
+app.use(
+  cors({
+    origin: ["http://localhost:5173"],
+    credentials: true,
+  }),
+);
+app.use(bodyParser.json());
+app.use(cookieParser());
+app.use("/api", require("./routes/authRoutes"));
+
+app.get("/", (req, res) => res.send("My Backend"));
+const port = process.env.PORT;
+
+async function startServer() {
+  app.listen(port, () => {
+    console.log(`Server is running on port ${port}`);
+  });
+  await dbConnection();
+}
+
+startServer();
+
+process.on("SIGINT", async () => {
+  await disconnectFromMongoDB();
+  process.exit(0);
+});
+
+process.on("SIGTERM", async () => {
+  await disconnectFromMongoDB();
+  process.exit(0);
+});

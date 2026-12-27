@@ -1,0 +1,17 @@
+@keyframes loaderEnter {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+    filter: blur(2px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.loader-enter {
+  animation: loaderEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

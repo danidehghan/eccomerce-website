@@ -1,18 +1,24 @@
-import { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import AuthForm from "./components/AuthFrom";
-import { admin_lgin } from "../../store/Reducers/authReducer";
+import { admin_lgin, messageClear } from "../../store/Reducers/authReducer";
+import Loader from "../components/Loader";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 const AdminLogin = () => {
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   const [state, setState] = useState({ email: "", password: "" });
+  const { loader, errorMessage, successMessage } = useSelector(
+    (state) => state.auth,
+  );
 
   const inputHandle = (e) => {
     setState({
       ...state,
       [e.target.name]: e.target.value,
     });
-    console.log(e.target.name, e.target.value);
   };
 
   const submit = (e) => {
@@ -33,6 +39,17 @@ const AdminLogin = () => {
       inputName: "password",
     },
   ];
+  useEffect(() => {
+    if (errorMessage) {
+      toast.error(errorMessage);
+      dispatch(messageClear());
+    }
+    if (successMessage) {
+      toast.success(successMessage);
+      dispatch(messageClear());
+      navigate('/')
+    }
+  }, [dispatch, errorMessage, navigate, successMessage]);
   return (
     <AuthForm
       title={
@@ -48,6 +65,8 @@ const AdminLogin = () => {
       onChange={inputHandle}
       values={state}
       onSubmit={submit}
+      disabled={loader ? true : false}
+      loader={<Loader spinnerText={"Loading in..."} />}
     />
   );
 };
