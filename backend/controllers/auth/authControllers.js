@@ -35,6 +35,24 @@ class authControllers {
       responseReturn(res, 500, { error: e.message });
     }
   };
+  // End Method
+
+  getUser = async (req, res) => {
+    const { id, role } = req;
+    try {
+      if (role === "admin") {
+        const user = await adminModel.findById(id);
+        responseReturn(re,200,{userInfo: user})
+      } else {
+        console.log("Sellar Info");
+        
+      }
+    } catch (e) {
+      console.log(e.message);
+      
+    }
+  };
+  // End getUser Metho
 }
 
 module.exports = new authControllers();
