@@ -1,0 +1,48 @@
+import { FiShoppingCart, FiBox, FiUsers, FiShoppingBag } from "react-icons/fi";
+
+export const dashboardData = [
+  {
+    id: 1,
+    title: "Total Sales",
+    value: "$3,434",
+    growth: "12.5%",
+    icon: FiShoppingCart,
+    iconColor: "text-[#00B84A]",
+    iconBg: "bg-green-100",
+    chartColor: "#00B84A",
+    chartPath: "M0 40 C15 35 20 20 35 28 S55 15 70 20 S85 8 100 0",
+  },
+  {
+    id: 2,
+    title: "Products",
+    value: "20",
+    growth: "8.2%",
+    icon: FiBox,
+    iconColor: "text-purple-600",
+    iconBg: "bg-purple-100",
+    chartColor: "#A855F7",
+    chartPath: "M0 40 C15 35 20 28 35 32 S55 10 70 18 S85 5 100 0",
+  },
+  {
+    id: 3,
+    title: "Sellers",
+    value: "50",
+    growth: "6.1%",
+    icon: FiUsers,
+    iconColor: "text-[#00B84A]",
+    iconBg: "bg-green-100",
+    chartColor: "#00B84A",
+    chartPath: "M0 40 C15 35 20 20 35 28 S55 15 70 20 S85 8 100 0",
+  },
+  {
+    id: 4,
+    title: "Orders",
+    value: "$3,434",
+    growth: "14.3%",
+    icon: FiShoppingBag,
+    iconColor: "text-[#00B84A]",
+    iconBg: "bg-green-100",
+    chartColor: "#00B84A",
+    chartPath: "M0 40 C15 30 20 38 35 20 S55 25 70 12 S85 5 100 0",
+  },
+];
