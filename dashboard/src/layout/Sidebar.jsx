@@ -69,14 +69,14 @@ const Sidebar = ({ showSidebar, setShowSidebar }) => {
                 </li>
               );
             })}
-            <li>
-              <button className="cursor-pointer group relative flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-300 ease-out text-gray-500 hover:bg-green-50 hover:text-[#00c853]">
+            <li className="w-full block">
+              <button className="w-full cursor-pointer group relative flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-300 ease-out text-gray-500 hover:bg-green-50 hover:text-[#00c853]">
                 <span className="flex text-xl items-center justify-center w-8 h-8 rounded-xl transition-all duration-300 bg-gray-50 text-gray-500 group-hover:bg-green-100 group-hover:text-[#00c853]">
                   <IoLogOut />
                 </span>
-                <span className="text-sm font-semibold tracking-wide">
+                <div className="text-sm font-semibold tracking-wide">
                   Logout
-                </span>
+                </div>
               </button>
             </li>
           </ul>

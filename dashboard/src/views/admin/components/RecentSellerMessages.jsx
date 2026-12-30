@@ -1,6 +1,7 @@
 import { recentSellerMessages } from "../data/DashboardActivityData";
 import { FiMessageCircle, FiArrowRight } from "react-icons/fi";
 import { FaUserCircle } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 const RecentSellerMessages = () => {
   return (
@@ -49,9 +50,9 @@ const RecentSellerMessages = () => {
 
             {/* Message Info */}
             <div className="flex-1 min-w-0">
-              <h3 className="text-sm font-bold text-gray-800">
+              <Link className="text-sm font-bold text-gray-800">
                 {message.name}
-              </h3>
+              </Link>
 
               <p className="text-xs text-gray-600 mt-1 truncate">
                 {message.message}
@@ -60,9 +61,9 @@ const RecentSellerMessages = () => {
 
             {/* Time & Unread */}
             <div className="flex flex-col items-end gap-1.5 shrink-0">
-              <span className="text-[10px] sm:text-xs text-gray-500 whitespace-nowrap">
+              <time className="text-[10px] sm:text-xs text-gray-500 whitespace-nowrap">
                 {message.time}
-              </span>
+              </time>
 
               {message.unread && (
                 <span className="w-2 h-2 rounded-full bg-[#00B84A]" />
