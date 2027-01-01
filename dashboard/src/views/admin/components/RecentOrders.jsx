@@ -1,5 +1,6 @@
 import { recentOrders } from "../data/recentOrderData";
 import OrderStatusBadge from "./OrderStatusBadge";
+import { Link } from "react-router-dom";
 
 import {
   FiShoppingBag,
@@ -28,10 +29,10 @@ const RecentOrders = () => {
           </h2>
         </div>
 
-        <button className="flex items-center gap-1.5 text-xs font-semibold text-[#009639] hover:text-green-700 transition">
+        <Link className="flex items-center gap-1.5 text-xs font-semibold text-[#009639] hover:text-green-700 transition">
           View All
           <FiArrowRight />
-        </button>
+        </Link>
       </div>
 
       {/* Responsive Table */}
@@ -112,10 +113,10 @@ const RecentOrders = () => {
 
                 {/* Active */}
                 <td className="px-4 py-3">
-                  <button className="flex items-center gap-2 text-sm font-medium text-[#009639] hover:text-green-700 transition">
+                  <Link className="flex items-center gap-2 text-sm font-medium text-[#009639] hover:text-green-700 transition">
                     <FiEye className="text-base" />
                     View
-                  </button>
+                  </Link>
                 </td>
 
                 {/* Actions */}
