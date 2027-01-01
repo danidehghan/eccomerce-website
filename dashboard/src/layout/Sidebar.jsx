@@ -3,6 +3,7 @@ import logo from "../assets/logo.png";
 import { Link, useLocation } from "react-router-dom";
 import { getNav } from "../navigation/index";
 import { IoLogOut } from "react-icons/io5";
+import { motion } from "framer-motion";
 
 const Sidebar = ({ showSidebar, setShowSidebar }) => {
   const { pathname } = useLocation();
@@ -51,19 +52,47 @@ const Sidebar = ({ showSidebar, setShowSidebar }) => {
                 <li key={i}>
                   <Link
                     to={n.path}
-                    className={`group relative flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-all duration-300 ease-out ${isActive ? "bg-linear-to-r from-[#009639] to-[#06dd5c] text-white shadow-[0_6px_20px_rgba(0,150,57,0.20)]" : "text-gray-500 hover:bg-green-50 hover:text-[#00c853]"}`}
+                    className={`group relative flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-colors duration-300 ${
+                      isActive
+                        ? "text-white"
+                        : "text-gray-500 hover:text-[#00c853]"
+                    }`}
                   >
+                    {/* Floating Active Background */}
+                    {isActive && (
+                      <motion.div
+                        layoutId="sidebar-active-background"
+                        className="absolute inset-0 rounded-2xl bg-linear-to-r from-[#009639] to-[#06dd5c] shadow-[0_6px_20px_rgba(0,150,57,0.20)]"
+                        transition={{
+                          type: "spring",
+                          stiffness: 300,
+                          damping: 30,
+                        }}
+                      />
+                    )}
+
+                    {/* Icon */}
                     <span
-                      className={`flex text-xl items-center justify-center w-8 h-8 rounded-xl transition-all duration-300 ${isActive ? "bg-white/20 text-white" : "bg-gray-50 text-gray-500 group-hover:bg-green-100 group-hover:text-[#00c853]"}`}
+                      className={`relative z-10 flex text-xl items-center justify-center w-8 h-8 rounded-xl transition-colors duration-300 ${
+                        isActive
+                          ? "bg-white/20 text-white"
+                          : "bg-gray-50 text-gray-500 group-hover:bg-green-100 group-hover:text-[#00c853]"
+                      }`}
                     >
                       {n.icon}
                     </span>
-                    <span className="text-sm font-semibold tracking-wide">
+
+                    {/* Title */}
+                    <span className="relative z-10 text-sm font-semibold tracking-wide">
                       {n.title}
                     </span>
 
+                    {/* Active Indicator */}
                     {isActive && (
-                      <span className="absolute right-3 w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]" />
+                      <motion.span
+                        layoutId="sidebar-active-indicator"
+                        className="absolute right-3 z-10 w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]"
+                      />
                     )}
                   </Link>
                 </li>
